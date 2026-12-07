@@ -148,8 +148,14 @@ $('#ov').onclick=closeMenu;
 async function route(){
   const id=location.hash.slice(1), b=BRAND_LIST.find(x=>x.id===id);
   if(!b)return home();
-  if(!BRANDS_DATA[id]){try{await load(`brands/${id}/data.js`)}catch(e){return home()}}
-  brand(b,BRANDS_DATA[id]);
+  if(!BRANDS_DATA[id]){try{await load(`brands/${id}/data.js`)}catch(e){return fail(`File <b>brands/${id}/data.js</b> tidak ditemukan. Pastikan folder <b>brands</b> dan <b>${id}</b> ada di samping index.html, dan nama file persis <b>data.js</b>.`)}}
+  if(!BRANDS_DATA[id])return fail(`File <b>brands/${id}/data.js</b> terbaca, tetapi barisnya harus diawali <b>BRANDS_DATA["${id}"] = {</b>. Periksa penulisan id di baris pertama.`);
+  try{brand(b,BRANDS_DATA[id])}catch(e){fail(`Ada kesalahan penulisan di <b>data.js</b>: ${e.message}`)}
+}
+
+function fail(msg){
+  setTheme('#3843eb');sb.innerHTML=`<div class="sb-brand"><i></i>Brand Guidelines</div><a class="nav" href="#" onclick="history.pushState('',document.title,location.pathname);route();return false">← Semua brand</a>`;
+  app.innerHTML=`<div class="wrap home"><h1>Brand belum bisa dibuka</h1><div class="say n"><b>Penyebab</b>${msg}</div></div>`;closeMenu();
 }
 
 function home(){
