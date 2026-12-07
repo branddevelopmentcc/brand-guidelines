@@ -10,8 +10,8 @@ window.BRAND_LIST = [
     name: "Navigētā",
     desc: "Perusahaan transportasi sewa mobil khusus driver online. Partner resmi GoTo.",
     color: "#3843eb",
-    logo: "logogram.svg"          // file di dalam folder brand, dipakai di kartu pilih brand
+    logo: "logogram.png"          // file di dalam folder brand, dipakai di kartu pilih brand
   }
-  // , { id: "brand-kedua", name: "...", desc: "...", color: "#000000", logo: "logogram.svg" }
+  // , { id: "brand-kedua", name: "...", desc: "...", color: "#000000", logo: "logogram.png" }
 ];
 window.BRANDS_DATA = window.BRANDS_DATA || {};
